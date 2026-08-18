@@ -1,0 +1,2746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marine Electro 3 Review</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f3f6fa;
+    color:#172033;
+    transition:.3s;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+.app{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    width:240px;
+    background:#061a36;
+    color:white;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    padding:22px 15px;
+    z-index:100;
+    display:flex;
+    flex-direction:column;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.logo .anchor{
+    font-size:55px;
+}
+
+.logo h2{
+    font-size:16px;
+    letter-spacing:1px;
+}
+
+.logo small{
+    opacity:.7;
+}
+
+.nav{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.nav button{
+    background:transparent;
+    border:0;
+    color:white;
+    padding:13px;
+    border-radius:8px;
+    text-align:left;
+    font-size:14px;
+}
+
+.nav button:hover,
+.nav button.active{
+    background:#1677ff;
+}
+
+.side-bottom{
+    margin-top:auto;
+    font-size:10px;
+    opacity:.65;
+    text-align:center;
+    line-height:1.6;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    margin-left:240px;
+    width:calc(100% - 240px);
+}
+
+.topbar{
+    height:65px;
+    background:#071d3b;
+    color:white;
+    display:flex;
+    align-items:center;
+    padding:0 25px;
+    gap:15px;
+    position:sticky;
+    top:0;
+    z-index:50;
+}
+
+.topbar h1{
+    font-size:19px;
+}
+
+.menu{
+    display:none;
+    background:none;
+    border:0;
+    color:white;
+    font-size:23px;
+}
+
+.theme{
+    margin-left:auto;
+    background:none;
+    border:0;
+    color:white;
+    font-size:20px;
+}
+
+/* ================= PAGES ================= */
+
+.page{
+    display:none;
+    max-width:1250px;
+    margin:auto;
+    padding:30px;
+}
+
+.page.active{
+    display:block;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:330px;
+    border-radius:16px;
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+        90deg,
+        rgba(0,0,0,.88),
+        rgba(0,0,0,.35)
+    ),
+    linear-gradient(
+        135deg,
+        #061a36,
+        #1677ff
+    );
+
+    display:flex;
+    align-items:center;
+}
+
+.hero-content{
+    padding:45px;
+    max-width:650px;
+    color:white;
+}
+
+.badge{
+    display:inline-block;
+    background:#1677ff;
+    padding:7px 12px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.hero h1{
+    font-size:42px;
+    margin:18px 0 8px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+.hero .description{
+    font-size:14px;
+    line-height:1.7;
+    margin-top:12px;
+    opacity:.85;
+}
+
+.primary{
+    background:#1677ff;
+    color:white;
+    border:0;
+    padding:12px 20px;
+    border-radius:8px;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+.primary:hover{
+    background:#005ddd;
+}
+
+/* ================= SECTION ================= */
+
+.section-title{
+    margin:30px 0 15px;
+}
+
+/* ================= TOPICS ================= */
+
+.topic-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+}
+
+.topic-card{
+    background:white;
+    border:1px solid #e0e6ee;
+    border-radius:12px;
+    padding:20px;
+    transition:.2s;
+    cursor:pointer;
+}
+
+.topic-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.topic-icon{
+    font-size:35px;
+    margin-bottom:12px;
+}
+
+.topic-card h3{
+    font-size:16px;
+}
+
+.topic-card p{
+    font-size:13px;
+    line-height:1.5;
+    color:#687386;
+    margin:8px 0;
+}
+
+.topic-card span{
+    font-size:12px;
+    font-weight:bold;
+    color:#1677ff;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-top:25px;
+}
+
+.card{
+    background:white;
+    border:1px solid #e0e6ee;
+    border-radius:12px;
+    padding:25px;
+}
+
+.card p{
+    margin-top:8px;
+    color:#687386;
+    line-height:1.6;
+}
+
+.formula-mini{
+    margin-top:15px;
+}
+
+.formula-mini strong{
+    display:block;
+}
+
+.formula-mini span{
+    color:#1677ff;
+    font-weight:bold;
+    font-size:18px;
+}
+
+/* ================= SEARCH ================= */
+
+.search{
+    width:100%;
+    padding:14px;
+    margin:20px 0;
+    border:1px solid #ccd4df;
+    border-radius:8px;
+    font-size:15px;
+}
+
+/* ================= REVIEW ================= */
+
+.review-list{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.review-card{
+    background:white;
+    border:1px solid #e0e6ee;
+    border-radius:12px;
+    padding:25px;
+}
+
+.review-card h2{
+    margin-bottom:12px;
+}
+
+.review-card h3{
+    margin:18px 0 8px;
+}
+
+.review-card p,
+.review-card li{
+    line-height:1.7;
+}
+
+.review-card ul,
+.review-card ol{
+    padding-left:25px;
+}
+
+.note{
+    margin-top:18px;
+    padding:15px;
+    background:#eef6ff;
+    border-left:4px solid #1677ff;
+    border-radius:6px;
+    line-height:1.6;
+}
+
+/* ================= FORMULAS ================= */
+
+.formula-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+    margin-top:20px;
+}
+
+.formula-card{
+    background:white;
+    border:1px solid #e0e6ee;
+    border-radius:12px;
+    padding:25px;
+    text-align:center;
+}
+
+.formula-card h3{
+    margin-bottom:12px;
+}
+
+.formula-card .equation{
+    font-size:24px;
+    font-weight:bold;
+    color:#1677ff;
+}
+
+/* ================= QUIZ ================= */
+
+.quiz-question{
+    background:white;
+    border:1px solid #e0e6ee;
+    border-radius:12px;
+    padding:25px;
+    margin:18px 0;
+}
+
+.quiz-question h3{
+    line-height:1.5;
+    margin-bottom:12px;
+}
+
+.option{
+    display:block;
+    background:#f4f7fb;
+    padding:12px;
+    margin:8px 0;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+.option:hover{
+    background:#e6f1ff;
+}
+
+.option input{
+    margin-right:8px;
+}
+
+#result{
+    margin-top:20px;
+    padding:20px;
+    border-radius:10px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* ================= FLASHCARDS ================= */
+
+.flashcard{
+    max-width:700px;
+    min-height:300px;
+    margin:30px auto 20px;
+    background:#071d3b;
+    color:white;
+    border-radius:18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+    padding:40px;
+    font-size:25px;
+    font-weight:bold;
+    cursor:pointer;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.flash-hint{
+    text-align:center;
+    color:#687386;
+}
+
+/* ================= DARK MODE ================= */
+
+body.dark{
+    background:#0b1220;
+    color:#e9eef7;
+}
+
+body.dark .topic-card,
+body.dark .card,
+body.dark .review-card,
+body.dark .formula-card,
+body.dark .quiz-question{
+    background:#151f31;
+    border-color:#26344b;
+}
+
+body.dark .topic-card p,
+body.dark .card p{
+    color:#aeb9ca;
+}
+
+body.dark .search{
+    background:#151f31;
+    color:white;
+    border-color:#33445e;
+}
+
+body.dark .option{
+    background:#202b3d;
+}
+
+body.dark .option:hover{
+    background:#293b55;
+}
+
+body.dark .note{
+    background:#162b45;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:950px){
+
+    .sidebar{
+        transform:translateX(-100%);
+        transition:.3s;
+    }
+
+    .sidebar.show{
+        transform:translateX(0);
+    }
+
+    .main{
+        margin-left:0;
+        width:100%;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .topic-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+
+    .page{
+        padding:18px;
+    }
+
+    .hero{
+        min-height:400px;
+    }
+
+    .hero-content{
+        padding:25px;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+    .topic-grid{
+        grid-template-columns:1fr;
+    }
+
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+
+    .formula-grid{
+        grid-template-columns:1fr;
+    }
+
+    .flashcard{
+        min-height:250px;
+        font-size:20px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+<!-- ==================================================
+     SIDEBAR
+================================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+<div class="logo">
+
+<div class="anchor">⚓</div>
+
+<h2>
+MARINE ELECTRO 3
+</h2>
+
+<small>
+REVIEW APP
+</small>
+
+</div>
+
+
+<div class="nav">
+
+<button class="active"
+onclick="showPage('home',this)">
+🏠 Home
+</button>
+
+<button onclick="showPage('topics',this)">
+📚 Topics
+</button>
+
+<button onclick="showPage('quiz',this)">
+📝 Practice Quiz
+</button>
+
+<button onclick="showPage('flashcards',this)">
+🧠 Flashcards
+</button>
+
+<button onclick="showPage('formulas',this)">
+⚡ Formulas
+</button>
+
+<button onclick="showPage('references',this)">
+📖 References
+</button>
+
+<button onclick="showPage('about',this)">
+ℹ️ About
+</button>
+
+</div>
+
+
+<div class="side-bottom">
+
+© 2026 Marine Electro 3<br>
+
+For Marine Engineering Students<br><br>
+
+<strong>
+Credits: Carpio, M.
+</strong>
+
+</div>
+
+</aside>
+
+
+<!-- ==================================================
+     MAIN
+================================================== -->
+
+<main class="main">
+
+
+<header class="topbar">
+
+<button class="menu"
+onclick="toggleSidebar()">
+☰
+</button>
+
+<h1>
+Marine Electro 3 Review
+</h1>
+
+<button class="theme"
+onclick="toggleDark()">
+🌙
+</button>
+
+</header>
+
+
+<!-- ==================================================
+     HOME
+================================================== -->
+
+<section class="page active" id="home">
+
+
+<div class="hero">
+
+<div class="hero-content">
+
+<span class="badge">
+MARINE ENGINEERING
+</span>
+
+<h1>
+Marine Electro 3 Review
+</h1>
+
+<p>
+Review. Practice. Master.
+</p>
+
+<p class="description">
+
+A simple study application for Marine Engineering
+students covering electrical machines, generators,
+power distribution, protection, control systems,
+synchronization and electrical safety.
+
+</p>
+
+<button class="primary"
+onclick="showPage('topics')">
+
+Start Reviewing 📖
+
+</button>
+
+</div>
+
+</div>
+
+
+<h2 class="section-title">
+Quick Topics
+</h2>
+
+
+<div class="topic-grid">
+
+
+<div class="topic-card"
+onclick="topicSearch('Generator')">
+
+<div class="topic-icon">
+⚡
+</div>
+
+<h3>
+1. Generators
+</h3>
+
+<p>
+Alternators, excitation, AVR and voltage regulation.
+</p>
+
+<span>
+Review Topic →
+</span>
+
+</div>
+
+
+<div class="topic-card"
+onclick="topicSearch('Motor')">
+
+<div class="topic-icon">
+⚙️
+</div>
+
+<h3>
+2. Electric Motors
+</h3>
+
+<p>
+AC motors, DC motors and starting methods.
+</p>
+
+<span>
+Review Topic →
+</span>
+
+</div>
+
+
+<div class="topic-card"
+onclick="topicSearch('Transformer')">
+
+<div class="topic-icon">
+🔌
+</div>
+
+<h3>
+3. Transformers
+</h3>
+
+<p>
+Principles, connections and applications.
+</p>
+
+<span>
+Review Topic →
+</span>
+
+</div>
+
+
+<div class="topic-card"
+onclick="topicSearch('Distribution')">
+
+<div class="topic-icon">
+🔋
+</div>
+
+<h3>
+4. Power Distribution
+</h3>
+
+<p>
+Switchboards, circuit breakers and busbars.
+</p>
+
+<span>
+Review Topic →
+</span>
+
+</div>
+
+
+<div class="topic-card"
+onclick="topicSearch('Protection')">
+
+<div class="topic-icon">
+🛡️
+</div>
+
+<h3>
+5. Protection
+</h3>
+
+<p>
+Fault protection, relays, fuses and alarms.
+</p>
+
+<span>
+Review Topic →
+</span>
+
+</div>
+
+
+<div class="topic-card"
+onclick="topicSearch('Synchronization')">
+
+<div class="topic-icon">
+🔄
+</div>
+
+<h3>
+6. Synchronization
+</h3>
+
+<p>
+Paralleling generators and synchronizing.
+</p>
+
+<span>
+Review Topic →
+</span>
+
+</div>
+
+
+<div class="topic-card"
+onclick="topicSearch('Control')">
+
+<div class="topic-icon">
+🎛️
+</div>
+
+<h3>
+7. Control Systems
+</h3>
+
+<p>
+Contactors, relays, starters and PLC.
+</p>
+
+<span>
+Review Topic →
+</span>
+
+</div>
+
+
+<div class="topic-card"
+onclick="topicSearch('Earthing')">
+
+<div class="topic-icon">
+🌍
+</div>
+
+<h3>
+8. Earthing
+</h3>
+
+<p>
+Grounding, insulation and electrical safety.
+</p>
+
+<span>
+Review Topic →
+</span>
+
+</div>
+
+</div>
+
+
+<div class="dashboard">
+
+
+<div class="card">
+
+<h2>
+📝 Practice Quiz
+</h2>
+
+<p>
+
+Test your knowledge with Marine Electro 3
+questions and see your score immediately.
+
+</p>
+
+<button class="primary"
+onclick="showPage('quiz')">
+
+Take Quiz
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+⚡ Quick Formula
+</h2>
+
+
+<div class="formula-mini">
+
+<strong>
+Ohm's Law
+</strong>
+
+<span>
+V = I × R
+</span>
+
+</div>
+
+
+<div class="formula-mini">
+
+<strong>
+Power
+</strong>
+
+<span>
+P = V × I
+</span>
+
+</div>
+
+
+<div class="formula-mini">
+
+<strong>
+3-Phase Power
+</strong>
+
+<span>
+P = √3 × VL × IL × cosφ
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+     TOPICS
+================================================== -->
+
+<section class="page" id="topics">
+
+<h2>
+📚 Electro 3 Review Topics
+</h2>
+
+<p style="margin-top:8px">
+
+Search through the review materials below.
+
+</p>
+
+
+<input
+class="search"
+id="search"
+placeholder="🔎 Search topic, keyword or concept..."
+onkeyup="searchTopics()"
+>
+
+
+<div class="review-list"
+id="topicList">
+
+
+<!-- GENERATORS -->
+
+<article class="review-card">
+
+<h2>
+⚡ 1. Generators / Alternators
+</h2>
+
+<p>
+
+An alternator is a machine that converts mechanical
+energy into electrical energy.
+
+</p>
+
+
+<h3>
+Important Points
+</h3>
+
+<ul>
+
+<li>
+The prime mover drives the generator.
+</li>
+
+<li>
+The exciter provides field current.
+</li>
+
+<li>
+The AVR controls generator voltage.
+</li>
+
+<li>
+Residual magnetism assists initial voltage build-up.
+</li>
+
+<li>
+Protection devices prevent electrical damage.
+</li>
+
+</ul>
+
+
+<div class="note">
+
+<strong>
+Remember:
+</strong>
+
+An alternator requires mechanical rotation and a magnetic
+field to generate electrical voltage.
+
+</div>
+
+</article>
+
+
+<!-- MOTORS -->
+
+<article class="review-card">
+
+<h2>
+⚙️ 2. Electric Motors
+</h2>
+
+<p>
+
+An electric motor converts electrical energy into
+mechanical energy.
+
+</p>
+
+
+<h3>
+Common Marine Applications
+</h3>
+
+<ul>
+
+<li>
+Pumps
+</li>
+
+<li>
+Fans
+</li>
+
+<li>
+Compressors
+</li>
+
+<li>
+Winches
+</li>
+
+<li>
+Ventilation systems
+</li>
+
+<li>
+Steering gear
+</li>
+
+</ul>
+
+
+<h3>
+Motor Starting
+</h3>
+
+<p>
+
+Common starting methods include direct-on-line,
+star-delta and reduced-voltage starting.
+
+</p>
+
+</article>
+
+
+<!-- TRANSFORMERS -->
+
+<article class="review-card">
+
+<h2>
+🔌 3. Transformers
+</h2>
+
+<p>
+
+A transformer transfers electrical energy between
+circuits through electromagnetic induction.
+
+</p>
+
+<ul>
+
+<li>
+Step-up transformer increases voltage.
+</li>
+
+<li>
+Step-down transformer decreases voltage.
+</li>
+
+<li>
+Frequency remains essentially unchanged.
+</li>
+
+<li>
+Transformers require alternating current for normal operation.
+</li>
+
+</ul>
+
+
+<div class="note">
+
+<strong>
+Formula:
+</strong>
+
+V1 / V2 = N1 / N2
+
+</div>
+
+</article>
+
+
+<!-- DISTRIBUTION -->
+
+<article class="review-card">
+
+<h2>
+🔋 4. Power Distribution
+</h2>
+
+<p>
+
+The ship's electrical distribution system distributes
+generated electrical power to various loads.
+
+</p>
+
+
+<h3>
+Main Components
+</h3>
+
+<ul>
+
+<li>
+Main switchboard
+</li>
+
+<li>
+Busbars
+</li>
+
+<li>
+Circuit breakers
+</li>
+
+<li>
+Distribution panels
+</li>
+
+<li>
+Fuses
+</li>
+
+<li>
+Cables
+</li>
+
+<li>
+Protective relays
+</li>
+
+</ul>
+
+</article>
+
+
+<!-- SYNCHRONIZATION -->
+
+<article class="review-card">
+
+<h2>
+🔄 5. Paralleling & Synchronization
+</h2>
+
+<p>
+
+Synchronization is the process of matching a generator
+with the existing busbar before connecting it.
+
+</p>
+
+
+<h3>
+Basic Requirements
+</h3>
+
+<ol>
+
+<li>
+Equal voltage
+</li>
+
+<li>
+Equal frequency
+</li>
+
+<li>
+Same phase sequence
+</li>
+
+<li>
+Correct phase angle
+</li>
+
+</ol>
+
+
+<div class="note">
+
+<strong>
+Safety:
+</strong>
+
+Never close the generator circuit breaker unless
+synchronizing conditions are satisfied.
+
+</div>
+
+</article>
+
+
+<!-- PREFERENTIAL TRIPPING -->
+
+<article class="review-card">
+
+<h2>
+🚨 6. Preferential Tripping
+</h2>
+
+<p>
+
+Preferential tripping is a protective system that
+disconnects non-essential loads when generator capacity
+becomes insufficient.
+
+</p>
+
+
+<h3>
+Purpose
+</h3>
+
+<ul>
+
+<li>
+Prevent generator overload.
+</li>
+
+<li>
+Prevent total blackout.
+</li>
+
+<li>
+Maintain essential services.
+</li>
+
+<li>
+Protect the electrical system.
+</li>
+
+</ul>
+
+</article>
+
+
+<!-- FUSES -->
+
+<article class="review-card">
+
+<h2>
+🔥 7. Types of Fuses
+</h2>
+
+<p>
+
+A fuse protects an electrical circuit by melting when
+current exceeds its rated value.
+
+</p>
+
+
+<h3>
+Examples
+</h3>
+
+<ul>
+
+<li>
+Cartridge fuse
+</li>
+
+<li>
+HRC fuse
+</li>
+
+<li>
+Blade fuse
+</li>
+
+<li>
+Plug fuse
+</li>
+
+</ul>
+
+
+<div class="note">
+
+<strong>
+Important:
+</strong>
+
+Always replace a fuse with the correct type and rating.
+
+</div>
+
+</article>
+
+
+<!-- PROTECTION -->
+
+<article class="review-card">
+
+<h2>
+🛡️ 8. Generator & Electrical Protection
+</h2>
+
+<ul>
+
+<li>
+Overcurrent protection
+</li>
+
+<li>
+Short-circuit protection
+</li>
+
+<li>
+Reverse power protection
+</li>
+
+<li>
+Overload protection
+</li>
+
+<li>
+Earth-fault protection
+</li>
+
+<li>
+Under-voltage protection
+</li>
+
+<li>
+Over-voltage protection
+</li>
+
+</ul>
+
+
+<h3>
+Reverse Power
+</h3>
+
+<p>
+
+A reverse power relay protects a generator from operating
+as a motor when mechanical input from the prime mover is lost.
+
+</p>
+
+</article>
+
+
+<!-- RESIDUAL MAGNETISM -->
+
+<article class="review-card">
+
+<h2>
+🧲 9. Residual Magnetism
+</h2>
+
+<p>
+
+Residual magnetism is the small amount of magnetism
+remaining in the generator's magnetic core after shutdown.
+
+</p>
+
+
+<h3>
+Importance
+</h3>
+
+<p>
+
+Residual magnetism can provide the initial magnetic field
+required for voltage build-up when an alternator starts.
+
+</p>
+
+
+<div class="note">
+
+If residual magnetism is lost, the generator may require
+field flashing or another approved restoration procedure.
+
+</div>
+
+</article>
+
+
+<!-- CONTROL -->
+
+<article class="review-card">
+
+<h2>
+🎛️ 10. Control Systems
+</h2>
+
+<ul>
+
+<li>
+Contactors
+</li>
+
+<li>
+Relays
+</li>
+
+<li>
+Timers
+</li>
+
+<li>
+Motor starters
+</li>
+
+<li>
+Interlocking circuits
+</li>
+
+<li>
+PLC systems
+</li>
+
+<li>
+Control switches
+</li>
+
+</ul>
+
+
+<h3>
+PLC
+</h3>
+
+<p>
+
+PLC means Programmable Logic Controller. It is commonly
+used to automate machinery and electrical control systems.
+
+</p>
+
+</article>
+
+
+<!-- MEASUREMENTS -->
+
+<article class="review-card">
+
+<h2>
+📏 11. Electrical Measurements
+</h2>
+
+<ul>
+
+<li>
+Voltmeter — measures voltage.
+</li>
+
+<li>
+Ammeter — measures current.
+</li>
+
+<li>
+Ohmmeter — measures resistance.
+</li>
+
+<li>
+Multimeter — performs multiple electrical measurements.
+</li>
+
+<li>
+Megohmmeter — measures insulation resistance.
+</li>
+
+</ul>
+
+</article>
+
+
+<!-- EARTHING -->
+
+<article class="review-card">
+
+<h2>
+🌍 12. Earthing & Electrical Safety
+</h2>
+
+<p>
+
+Earthing provides a safe path for fault current and
+helps protect personnel and electrical equipment.
+
+</p>
+
+<ul>
+
+<li>
+Grounding
+</li>
+
+<li>
+Earth fault protection
+</li>
+
+<li>
+Insulation resistance
+</li>
+
+<li>
+Electrical isolation
+</li>
+
+<li>
+Safe working practices
+</li>
+
+</ul>
+
+</article>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+     QUIZ
+================================================== -->
+
+<section class="page" id="quiz">
+
+<h2>
+📝 Marine Electro 3 Practice Quiz
+</h2>
+
+<p style="margin-top:8px">
+
+Choose the best answer.
+
+</p>
+
+
+<div id="quizContainer"></div>
+
+
+<button class="primary"
+onclick="submitQuiz()">
+
+Submit Quiz
+
+</button>
+
+
+<div id="result"></div>
+
+</section>
+
+
+<!-- ==================================================
+     FLASHCARDS
+================================================== -->
+
+<section class="page" id="flashcards">
+
+<h2>
+🧠 Flashcards
+</h2>
+
+<p style="margin-top:8px">
+
+Click the card to reveal the answer.
+
+</p>
+
+
+<div class="flashcard"
+onclick="flipCard()">
+
+
+<div id="flashQuestion">
+
+What are the basic requirements for generator synchronization?
+
+</div>
+
+
+<div id="flashAnswer"
+style="display:none">
+
+Equal voltage, equal frequency, same phase sequence,
+and correct phase angle.
+
+</div>
+
+
+</div>
+
+
+<p class="flash-hint">
+
+👆 Click the card to flip it
+
+</p>
+
+
+<button class="primary"
+onclick="nextFlashcard()">
+
+Next Flashcard →
+
+</button>
+
+</section>
+
+
+<!-- ==================================================
+     FORMULAS
+================================================== -->
+
+<section class="page" id="formulas">
+
+<h2>
+⚡ Important Electrical Formulas
+</h2>
+
+
+<div class="formula-grid">
+
+
+<div class="formula-card">
+
+<h3>
+Ohm's Law
+</h3>
+
+<div class="equation">
+V = I × R
+</div>
+
+</div>
+
+
+<div class="formula-card">
+
+<h3>
+Electrical Power
+</h3>
+
+<div class="equation">
+P = V × I
+</div>
+
+</div>
+
+
+<div class="formula-card">
+
+<h3>
+3-Phase Power
+</h3>
+
+<div class="equation">
+P = √3 × VL × IL × cosφ
+</div>
+
+</div>
+
+
+<div class="formula-card">
+
+<h3>
+Apparent Power
+</h3>
+
+<div class="equation">
+S = √3 × VL × IL
+</div>
+
+</div>
+
+
+<div class="formula-card">
+
+<h3>
+Power Factor
+</h3>
+
+<div class="equation">
+PF = P / S
+</div>
+
+</div>
+
+
+<div class="formula-card">
+
+<h3>
+Efficiency
+</h3>
+
+<div class="equation">
+η = Pout / Pin × 100%
+</div>
+
+</div>
+
+
+<div class="formula-card">
+
+<h3>
+Frequency
+</h3>
+
+<div class="equation">
+f = PN / 120
+</div>
+
+<p style="margin-top:10px">
+
+P = number of poles<br>
+N = speed in RPM
+
+</p>
+
+</div>
+
+
+<div class="formula-card">
+
+<h3>
+Transformer Ratio
+</h3>
+
+<div class="equation">
+V1/V2 = N1/N2
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+     REFERENCES
+================================================== -->
+
+<section class="page" id="references">
+
+<h2>
+📖 References
+</h2>
+
+
+<div class="review-list"
+style="margin-top:20px">
+
+
+<div class="review-card">
+
+<h2>
+SOLAS
+</h2>
+
+<p>
+
+International Convention for the Safety of Life at Sea,
+particularly provisions concerning ship electrical
+installations and essential services.
+
+</p>
+
+</div>
+
+
+<div class="review-card">
+
+<h2>
+STCW Convention & Code
+</h2>
+
+<p>
+
+Standards of Training, Certification and Watchkeeping
+for Seafarers.
+
+</p>
+
+</div>
+
+
+<div class="review-card">
+
+<h2>
+IEC 60092
+</h2>
+
+<p>
+
+Electrical installations in ships.
+
+</p>
+
+</div>
+
+
+<div class="review-card">
+
+<h2>
+Code of Safe Working Practices
+</h2>
+
+<p>
+
+Use appropriate safe working procedures when handling
+shipboard electrical equipment.
+
+</p>
+
+</div>
+
+
+<div class="note">
+
+<strong>
+Study Reminder:
+</strong>
+
+<br><br>
+
+Use your official school modules, instructor notes,
+approved textbooks and applicable maritime regulations
+as the primary source for examination preparation.
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+     ABOUT
+================================================== -->
+
+<section class="page" id="about">
+
+<h2>
+ℹ️ About the App
+</h2>
+
+
+<div class="review-card"
+style="margin-top:20px">
+
+
+<h2>
+Marine Electro 3 Review
+</h2>
+
+
+<p>
+
+This website is designed as a study companion for
+Marine Engineering students reviewing Electro 3.
+
+</p>
+
+
+<h3>
+Recommended Study Method
+</h3>
+
+
+<ol>
+
+<li>
+Read the topic.
+</li>
+
+<li>
+Understand the principle.
+</li>
+
+<li>
+Memorize important formulas.
+</li>
+
+<li>
+Use the flashcards.
+</li>
+
+<li>
+Take the practice quiz.
+</li>
+
+<li>
+Review incorrect answers.
+</li>
+
+<li>
+Repeat until you improve your score.
+</li>
+
+</ol>
+
+
+<div class="note">
+
+<strong>
+Marine Engineer's Reminder:
+</strong>
+
+<br><br>
+
+Know the theory. Understand the equipment.
+Follow safe working practices. Protect the ship,
+the machinery and the people onboard.
+
+</div>
+
+
+<br>
+
+
+<div class="note">
+
+<strong>
+Credits
+</strong>
+
+<br><br>
+
+Carpio, M.
+
+<br><br>
+
+Marine Electro 3 Review App
+
+</div>
+
+
+</div>
+
+</section>
+
+
+</main>
+
+</div>
+
+
+<script>
+
+/* ==================================================
+   NAVIGATION
+================================================== */
+
+function showPage(pageId,button){
+
+document.querySelectorAll(".page")
+.forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById(pageId)
+.classList.add("active");
+
+
+document.querySelectorAll(".nav button")
+.forEach(btn=>{
+btn.classList.remove("active");
+});
+
+
+if(button){
+button.classList.add("active");
+}
+
+
+document.getElementById("sidebar")
+.classList.remove("show");
+
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+/* ==================================================
+   MOBILE SIDEBAR
+================================================== */
+
+function toggleSidebar(){
+
+document.getElementById("sidebar")
+.classList.toggle("show");
+
+}
+
+
+/* ==================================================
+   DARK MODE
+================================================== */
+
+function toggleDark(){
+
+document.body.classList.toggle("dark");
+
+let dark =
+document.body.classList.contains("dark");
+
+localStorage.setItem("dark",dark);
+
+}
+
+
+if(localStorage.getItem("dark")==="true"){
+
+document.body.classList.add("dark");
+
+}
+
+
+/* ==================================================
+   TOPIC SEARCH
+================================================== */
+
+function searchTopics(){
+
+let value =
+document.getElementById("search")
+.value
+.toLowerCase();
+
+
+document.querySelectorAll(".review-card")
+.forEach(card=>{
+
+let text =
+card.innerText.toLowerCase();
+
+
+card.style.display =
+text.includes(value)
+? "block"
+: "none";
+
+});
+
+}
+
+
+/* ==================================================
+   HOME TOPIC BUTTONS
+================================================== */
+
+function topicSearch(keyword){
+
+showPage("topics");
+
+
+let search =
+document.getElementById("search");
+
+
+search.value=keyword;
+
+
+searchTopics();
+
+}
+
+
+/* ==================================================
+   QUIZ QUESTIONS
+================================================== */
+
+const questions=[
+
+{
+q:"What is the main function of an alternator?",
+
+a:[
+"Convert electrical energy into heat",
+"Convert mechanical energy into electrical energy",
+"Store electrical energy",
+"Reduce frequency"
+],
+
+correct:1
+},
+
+
+{
+q:"Which device normally regulates generator voltage?",
+
+a:[
+"AVR",
+"Fuse",
+"Contactor",
+"Timer"
+],
+
+correct:0
+},
+
+
+{
+q:"Which is a synchronization requirement?",
+
+a:[
+"Different frequency",
+"Different voltage",
+"Equal frequency",
+"Different phase sequence"
+],
+
+correct:2
+},
+
+
+{
+q:"What is the purpose of preferential tripping?",
+
+a:[
+"Increase generator speed",
+"Disconnect non-essential loads",
+"Increase voltage",
+"Charge batteries"
+],
+
+correct:1
+},
+
+
+{
+q:"What happens when excessive current flows through a fuse?",
+
+a:[
+"The fuse melts",
+"The fuse becomes stronger",
+"Voltage increases",
+"Frequency increases"
+],
+
+correct:0
+},
+
+
+{
+q:"What is residual magnetism?",
+
+a:[
+"Magnetism remaining after shutdown",
+"A type of fuse",
+"A circuit breaker",
+"A transformer"
+],
+
+correct:0
+},
+
+
+{
+q:"Which protection device protects against reverse power?",
+
+a:[
+"Reverse power relay",
+"Thermostat",
+"Timer",
+"Voltmeter"
+],
+
+correct:0
+},
+
+
+{
+q:"What does PLC stand for?",
+
+a:[
+"Power Line Controller",
+"Programmable Logic Controller",
+"Primary Load Circuit",
+"Power Logic Converter"
+],
+
+correct:1
+},
+
+
+{
+q:"Which formula represents Ohm's Law?",
+
+a:[
+"P = VI",
+"V = IR",
+"P = √3VI",
+"S = VI"
+],
+
+correct:1
+},
+
+
+{
+q:"What is one purpose of earthing?",
+
+a:[
+"Increase engine speed",
+"Provide a safe path for fault current",
+"Increase voltage",
+"Reduce fuel consumption"
+],
+
+correct:1
+},
+
+
+{
+q:"What does an ammeter measure?",
+
+a:[
+"Voltage",
+"Resistance",
+"Current",
+"Frequency"
+],
+
+correct:2
+},
+
+
+{
+q:"What does a voltmeter measure?",
+
+a:[
+"Current",
+"Voltage",
+"Power",
+"Resistance only"
+],
+
+correct:1
+},
+
+
+{
+q:"Which device is commonly used to protect against short circuits?",
+
+a:[
+"Circuit breaker",
+"Thermometer",
+"Hydrometer",
+"Tachometer"
+],
+
+correct:0
+},
+
+
+{
+q:"What is the purpose of an excitation system?",
+
+a:[
+"Provide magnetic field current",
+"Cool the generator",
+"Measure fuel",
+"Increase engine oil pressure"
+],
+
+correct:0
+},
+
+
+{
+q:"What happens if a generator loses mechanical input while connected to a busbar?",
+
+a:[
+"It may motor",
+"It automatically produces more power",
+"Frequency becomes zero immediately",
+"The transformer explodes"
+],
+
+correct:0
+}
+
+];
+
+
+/* ==================================================
+   LOAD QUIZ
+================================================== */
+
+function loadQuiz(){
+
+let container =
+document.getElementById("quizContainer");
+
+
+container.innerHTML="";
+
+
+questions.forEach((question,index)=>{
+
+
+let html=`
+
+<div class="quiz-question">
+
+<h3>
+${index+1}. ${question.q}
+</h3>
+
+`;
+
+
+question.a.forEach((answer,i)=>{
+
+html += `
+
+<label class="option">
+
+<input
+type="radio"
+name="q${index}"
+value="${i}"
+>
+
+${answer}
+
+</label>
+
+`;
+
+});
+
+
+html += `
+
+</div>
+
+`;
+
+
+container.innerHTML += html;
+
+});
+
+}
+
+
+loadQuiz();
+
+
+/* ==================================================
+   SUBMIT QUIZ
+================================================== */
+
+function submitQuiz(){
+
+let score=0;
+
+let answered=0;
+
+
+questions.forEach((question,index)=>{
+
+
+let selected =
+document.querySelector(
+`input[name="q${index}"]:checked`
+);
+
+
+if(selected){
+
+answered++;
+
+
+if(
+Number(selected.value)
+===
+question.correct
+){
+
+score++;
+
+}
+
+}
+
+});
+
+
+if(answered<questions.length){
+
+document.getElementById("result")
+.style.background="#fff3cd";
+
+
+document.getElementById("result")
+.innerHTML=
+
+`⚠️ Please answer all questions first.
+You answered ${answered} of ${questions.length}.`;
+
+return;
+
+}
+
+
+let percent =
+Math.round(
+score/questions.length*100
+);
+
+
+let message="";
+
+
+if(percent>=90){
+
+message =
+"🔥 Excellent! You have a strong Electro 3 foundation.";
+
+}
+
+else if(percent>=75){
+
+message =
+"👍 Very good! Review the questions you missed.";
+
+}
+
+else if(percent>=60){
+
+message =
+"📚 Passed, but more review is recommended.";
+
+}
+
+else{
+
+message =
+"⚠️ Keep studying. Review the topics and try again.";
+
+}
+
+
+document.getElementById("result")
+.style.background="#e8f5e9";
+
+
+document.getElementById("result")
+.innerHTML=
+
+`
+
+Your Score: ${score}/${questions.length}
+
+<br>
+
+${percent}%
+
+<br><br>
+
+${message}
+
+`;
+
+
+localStorage.setItem(
+"electroScore",
+percent
+);
+
+}
+
+
+/* ==================================================
+   FLASHCARDS
+================================================== */
+
+const flashcards=[
+
+{
+q:"What are the basic requirements for synchronization?",
+
+a:"Equal voltage, equal frequency, same phase sequence and correct phase angle."
+},
+
+
+{
+q:"What is Ohm's Law?",
+
+a:"V = I × R"
+},
+
+
+{
+q:"What is the purpose of preferential tripping?",
+
+a:"To disconnect non-essential loads and prevent generator overload or total blackout."
+},
+
+
+{
+q:"What does AVR mean?",
+
+a:"Automatic Voltage Regulator."
+},
+
+
+{
+q:"What is residual magnetism?",
+
+a:"The small amount of magnetism remaining in the generator's magnetic core after shutdown."
+},
+
+
+{
+q:"What does PLC mean?",
+
+a:"Programmable Logic Controller."
+},
+
+
+{
+q:"What is the purpose of a fuse?",
+
+a:"To protect an electrical circuit from excessive current."
+},
+
+
+{
+q:"What does an ammeter measure?",
+
+a:"Electrical current."
+},
+
+
+{
+q:"What does a voltmeter measure?",
+
+a:"Electrical voltage."
+},
+
+
+{
+q:"What is reverse power?",
+
+a:"A condition where a generator absorbs electrical power and operates like a motor."
+},
+
+
+{
+q:"What is the function of an excitation system?",
+
+a:"It provides the magnetic field required by the generator."
+},
+
+
+{
+q:"What is the formula for three-phase power?",
+
+a:"P = √3 × VL × IL × cosφ"
+}
+
+];
+
+
+let flashIndex=0;
+
+let flipped=false;
+
+
+/* ==================================================
+   FLIP FLASHCARD
+================================================== */
+
+function flipCard(){
+
+let q =
+document.getElementById("flashQuestion");
+
+
+let a =
+document.getElementById("flashAnswer");
+
+
+flipped=!flipped;
+
+
+if(flipped){
+
+q.style.display="none";
+
+a.style.display="block";
+
+}
+
+else{
+
+q.style.display="block";
+
+a.style.display="none";
+
+}
+
+}
+
+
+/* ==================================================
+   NEXT FLASHCARD
+================================================== */
+
+function nextFlashcard(){
+
+flashIndex++;
+
+
+if(
+flashIndex>=flashcards.length
+){
+
+flashIndex=0;
+
+}
+
+
+document.getElementById(
+"flashQuestion"
+)
+.innerText =
+flashcards[flashIndex].q;
+
+
+document.getElementById(
+"flashAnswer"
+)
+.innerText =
+flashcards[flashIndex].a;
+
+
+document.getElementById(
+"flashQuestion"
+)
+.style.display="block";
+
+
+document.getElementById(
+"flashAnswer"
+)
+.style.display="none";
+
+
+flipped=false;
+
+}
+
+</script>
+
+</body>
+</html>
